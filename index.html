@@ -1,311 +1,447 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
   <title>Tilt &amp; Tell · Celebrity guessing game</title>
   <style>
+    @media (orientation: landscape) and (max-height: 300px) {
+      body main:has(.prep) {
+        padding-block: 3px;
+      }
+      body .prep {
+        padding-top: 0;
+      }
+      body .prep .row {
+        padding: 3px 0;
+      }
+    }
+    :root {
+      --blue: #75878b;
+      --ink: color-mix(in srgb, var(--blue) 25%, black);
+      --deep: color-mix(in srgb, var(--blue) 61%, black);
+      --line: color-mix(in srgb, var(--blue) 38%, white);
+      --ice: color-mix(in srgb, var(--blue) 13%, white);
+      --paper: #fff;
+    }
     * {
       box-sizing: border-box;
     }
     body {
       margin: 0;
-      background: #f6f4f1;
-      color: #2c2623;
+      background: var(--paper);
+      color: var(--ink);
       font:
-        17px/1.45 Arial,
+        17px/1.4 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
         sans-serif;
       overflow-wrap: anywhere;
     }
     main {
-      width: min(100%, 500px);
       margin: auto;
-      padding: clamp(16px, 5vh, 64px) 24px 44px;
+      width: min(100%, 530px);
+      padding: max(14px, env(safe-area-inset-top)) max(6vw, 20px)
+        max(24px, env(safe-area-inset-bottom));
+      padding-inline: clamp(20px, 6vw, 34px);
     }
     header,
+    footer,
     .row,
-    footer {
+    .bar,
+    .pair {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
     header {
-      border-block: 3px double;
-      padding: 6px 0;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
-    small,
-    label,
-    header {
-      font:
-        bold 12px/1.4 "Courier New",
-        monospace;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+    header b {
+      font-size: 21px;
+      letter-spacing: -1.2px;
     }
-    label {
-      display: block;
-      margin: 20px 0 7px;
-    }
-    h1,
-    h2 {
-      font:
-        bold 44px/0.99 Georgia,
-        serif;
-      letter-spacing: -2px;
-      margin: 18px 0;
-    }
-    h1 {
-      transform: rotate(-6deg);
-      text-align: center;
-      font:
-        bold italic min(23vw, 108px)/0.76 Georgia,
-        serif;
-      letter-spacing: -0.08em;
-      color: #4b3831;
-      text-shadow:
-        1px 2px #f6f4f1,
-        3px 5px #75878b;
-      margin: 40px 0;
-    }
-    h1 span {
-      margin-left: -16%;
-    }
-    h1 em {
-      margin-left: 10%;
-    }
-    p {
-      color: #71665f;
-      margin: 12px 0 22px;
-    }
-    .intro {
-      text-align: center;
-      max-width: 320px;
-      margin: 0 auto 28px;
+    footer {
+      flex-wrap: wrap;
+      margin-top: 28px;
     }
     button,
     input,
-    select {
+    select,
+    textarea {
       font: inherit;
+      min-height: 48px;
       color: inherit;
-      padding: 13px;
-      border: 1px solid #a4968c;
-      border-radius: 4px;
-      background: transparent;
-      width: 100%;
-      min-height: 46px;
-    }
-    input,
-    select {
+      border: 1px solid var(--line);
+      border-radius: 10px;
       background: white;
+      padding: 13px;
+      width: 100%;
+      min-width: 0;
     }
     button {
-      font-weight: bold;
+      font-weight: 650;
       cursor: pointer;
-    }
-    button:hover {
-      border-color: #2c2623;
-    }
-    button:active {
-      transform: translateY(1px);
-    }
-    :focus-visible {
-      outline: 3px solid #75878b;
-      outline-offset: 3px;
-    }
-    .go {
-      background: #4b3831;
-      color: white;
-      border: none;
-      margin: 18px 0 10px;
-      padding: 16px;
+      touch-action: manipulation;
     }
     button:disabled {
-      opacity: 0.55;
-      cursor: default;
+      opacity: 0.52;
+    }
+    button:active {
+      background: var(--ice);
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
     }
     .link {
-      font-size: 14px;
-      border: none;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      padding: 4px;
       width: auto;
-      flex-shrink: 0;
+      font-size: 15px;
+      border: 0;
+      padding: 5px 0;
+      color: var(--deep);
+      background: none;
+    }
+    .go {
+      color: white;
+      background: var(--ink);
+      margin: 18px 0 10px;
+      border: 0;
+    }
+    .go:active {
+      background: var(--deep);
+    }
+    h2,
+    h1 {
+      font-size: clamp(36px, 10vw, 48px);
+      line-height: 1.04;
+      letter-spacing: -0.055em;
+      margin: 12px 0;
+    }
+    p {
+      color: var(--deep);
+      margin: 10px 0 22px;
+    }
+    small,
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--deep);
+    }
+    label {
+      display: block;
+      margin: 18px 0 6px;
     }
     .row {
-      padding: 13px 0;
-      border-bottom: 1px solid #e1dcd5;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .row b {
+      display: block;
+      font-size: 21px;
+      letter-spacing: -0.04em;
     }
     .row span {
       min-width: 0;
     }
-    .row b {
-      display: block;
-      font: bold 23px Georgia;
+    .row small {
+      flex-shrink: 0;
     }
     .row i {
-      font-size: 15px;
-      color: #71665f;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-      padding: 16px 0;
-    }
-    details {
-      margin-top: 16px;
-      border-top: 1px solid #e1dcd5;
-      font-size: 15px;
-    }
-    li {
-      margin-bottom: 10px;
-    }
-    ol {
-      padding-left: 22px;
-    }
-    #code {
-      font: bold clamp(36px, 11vw, 54px) monospace;
-      letter-spacing: 0.08em;
+      color: var(--deep);
     }
     .ticket {
-      padding: 20px 0;
-      border-block: 2px dashed #a4968c;
-      margin: 20px 0;
+      background: var(--ice);
+      padding: 22px;
+      margin: 22px 0;
     }
-    .ticket strong {
+    .ticket strong,
+    #code {
       display: block;
-      font: bold 36px Georgia;
-      margin-top: 8px;
+      font-size: 36px;
+      line-height: 1.1;
+      font-weight: 750;
     }
-    footer {
-      margin-top: 28px;
-      color: #71665f;
-      font-size: 14px;
-    }
-    .warn {
-      font-weight: bold;
-      color: #4b3831;
-    }
-    .star {
-      color: #75878b;
-      font-size: 24px;
-    }
+    #code,
     #pin {
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
-    }
-    form {
-      margin: 0;
     }
     dialog {
-      background: #f6f4f1;
-      color: inherit;
-      width: min(90%, 420px);
-      border: 1px solid;
+      width: min(92%, 420px);
+      border: 0;
       padding: 24px;
+      color: inherit;
+      border-radius: 16px;
     }
     dialog::backdrop {
-      background: #2c262388;
+      background: rgb(0 0 0/0.6);
     }
-    .choice {
-      display: block;
-      text-align: left;
-      border: none;
-      border-radius: 0;
-      border-top: 1px solid #a4968c;
-      padding: 16px 0;
-      font: bold 28px Georgia;
+    summary {
+      padding: 14px 0;
+      cursor: pointer;
     }
-    .choice:after {
-      content: "→";
-      float: right;
-      color: #4b3831;
-    }
-    .choice small {
-      display: block;
-      margin-bottom: 4px;
-      color: #71665f;
-    }
-    .choice:hover {
-      color: #4b3831;
-      background: #e1dcd5;
-    }
-    footer {
-      flex-wrap: wrap;
-    }
-    h1 {
-      font-size: min(22vw, 96px);
-      line-height: 0.86;
-    }
-    .stage {
-      position: fixed;
-      inset: 0;
-      background: #4b3831;
-      color: #ffffff;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 8px;
-      padding: max(16px, env(safe-area-inset-top))
-        max(24px, env(safe-area-inset-right), env(safe-area-inset-left))
-        max(16px, env(safe-area-inset-bottom));
-      text-align: center;
-      touch-action: manipulation;
-      user-select: none;
-    }
-    .stage .bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font: bold 18px monospace;
-    }
-    .stage button {
-      color: white;
-      border-color: #a4968c;
-    }
-    .stage strong {
-      align-self: center;
-      font: bold min(13vw, 25dvh) / 1 Georgia;
-      letter-spacing: -0.04em;
-      text-wrap: balance;
-    }
-    .stage .bar button {
-      font: 600 16px Arial;
-    }
-    .stage .bar:first-child button {
-      width: auto;
-    }
-    .stage[data-note="yes"] {
-      background: #f6f4f1;
-      color: #2c2623;
-    }
-    .stage[data-note="yes"] button {
-      color: inherit;
-    }
-    .stage[data-note="no"] {
-      background: #2c2623;
-    }
-    .stage[data-note="no"] strong {
-      font-style: italic;
-    }
-    .stage[data-note="wait"] strong {
-      font-size: min(10vw, 17dvh);
-    }
-    .stage strong {
-      min-height: 0;
-    }
-    #clock {
-      font-size: 26px;
+    details {
+      margin-bottom: 12px;
     }
     .warn:empty {
       display: none;
     }
+    .warn {
+      font-weight: 600;
+    }
+    body:has(.front) header b {
+      display: none;
+    }
+    header svg {
+      width: 55px;
+      height: 40px;
+    }
+    header:has(b) b {
+      margin-right: auto;
+    }
+    h1 {
+      font:
+        bold clamp(55px, 16vw, 84px)/1 Arial,
+        sans-serif;
+      letter-spacing: -0.085em;
+      margin: 0 0 15px;
+    }
+    h1 em {
+      font: italic 0.98em Georgia;
+      color: var(--blue);
+      letter-spacing: -0.09em;
+    }
+    .front p {
+      max-width: 32ch;
+      text-wrap: pretty;
+    }
+    .front {
+      padding: clamp(0px, 4vh, 50px) 0 clamp(12px, 4vh, 48px);
+    }
+    .choice {
+      border: 0;
+      border-radius: 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3px 8px;
+      text-align: left;
+      padding: clamp(15px, 3vh, 26px) 0;
+      font-size: clamp(22px, 6vw, 30px);
+      letter-spacing: -0.045em;
+    }
+    .choice small {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .choice svg {
+      width: 28px;
+      grid-area: 1/2/3/3;
+    }
+    .rooms {
+      border-top: 1px solid var(--line);
+      padding-top: clamp(22px, 5vh, 54px);
+    }
+    .pair {
+      margin-top: 12px;
+    }
+    .pair button {
+      margin: 0;
+      padding: 15px 5px;
+      font-size: 16px;
+    }
+    .rotate {
+      text-align: center;
+      margin: 10vh auto 6vh;
+    }
+    .rotate svg {
+      width: 105px;
+      color: var(--deep);
+    }
+    .rotate p {
+      max-width: 28ch;
+      margin: 18px auto;
+    }
+    .controls {
+      display: none;
+    }
+    .prep .link {
+      display: block;
+      margin: 8px auto;
+    }
+    .prep h2 {
+      font-size: clamp(26px, 5vw, 40px);
+    }
+    @media (orientation: landscape) {
+      .rotate {
+        display: none;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        align-items: center;
+        gap: 6vw;
+      }
+      .prep p {
+        margin-bottom: 0;
+      }
+      main:has(.prep) {
+        width: min(100%, 860px);
+        padding: 12px
+          max(32px, env(safe-area-inset-left), env(safe-area-inset-right));
+      }
+      main:has(.prep) header {
+        margin: 0;
+      }
+      .prep .go {
+        margin-top: 0;
+      }
+      .prep .link {
+        margin: 0 auto;
+      }
+      .prep .row {
+        padding: 6px 0;
+      }
+      .prep .row b {
+        font-size: 18px;
+      }
+      main:has(.front) {
+        width: min(100%, 920px);
+        padding-inline: max(
+          32px,
+          env(safe-area-inset-left),
+          env(safe-area-inset-right)
+        );
+      }
+      main:has(.front) section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6vw;
+      }
+      h1 {
+        font-size: clamp(44px, 8.2vw, 80px);
+      }
+      .front {
+        padding: 0;
+      }
+      .rooms {
+        padding-top: 12px;
+      }
+      .choice {
+        font-size: clamp(20px, 3vw, 26px);
+        padding: 12px 0;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 440px) {
+      header {
+        margin-bottom: 4px;
+      }
+      main:has(.prep) header {
+        display: none;
+      }
+      .prep {
+        padding-top: 3vh;
+      }
+      .prep p {
+        font-size: 15px;
+      }
+      .prep h2 {
+        margin: 6px 0;
+      }
+      .pair button {
+        min-height: 44px;
+        padding: 8px 0;
+      }
+      .choice {
+        padding: 8px 0;
+      }
+      .rooms {
+        padding-top: 6px;
+      }
+      .pair {
+        margin-top: 5px;
+      }
+    }
+    .stage {
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      color: white;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: max(8px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-left), env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom));
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .stage strong {
+      text-align: center;
+      align-self: center;
+      font: bold min(13vw, 26dvh)/1 Arial;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+      overflow-wrap: normal;
+    }
+    .bar {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar button {
+      width: auto;
+      padding: 8px 16px;
+      min-height: 44px;
+      background: none;
+      border-color: currentColor;
+      color: inherit;
+    }
+    .bar:last-child button {
+      border: 0;
+      padding-inline: 6px;
+    }
+    .bar:first-child button {
+      font-size: 15px;
+    }
+    .stage[data-note="yes"] {
+      color: var(--ink);
+      background: var(--ice);
+    }
+    .stage[data-note="no"] {
+      background: var(--deep);
+    }
+    #clock {
+      font-size: 24px;
+    }
+    body:has(.stage) {
+      overflow: hidden;
+    }
+    .bar button:active {
+      opacity: 0.6;
+    }
   </style>
   <main>
     <header>
-      <span>Tilt &amp; Tell</span>
-      <span class="star" aria-hidden="true">✦</span>
+      <svg aria-hidden="true" viewBox="0 0 62 44" fill="none">
+        <g transform="skewX(-11) translate(8 2)">
+          <rect width="25" height="36" rx="6" fill="var(--ink)" />
+          <rect x="28" y="5" width="25" height="36" rx="6" fill="var(--blue)" />
+          <path
+            d="M12.5 27V9m-7 7 7-7 7 7M40.5 14v18m-7-7 7 7 7-7"
+            stroke="white"
+            stroke-width="3"
+          />
+        </g>
+      </svg>
+      <b>Tilt &amp; Tell</b>
       <button
         class="link"
         onclick="document.querySelector('dialog').showModal()"
@@ -394,6 +530,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     const $ = (s) => document.querySelector(s),
       show = (html) => {
         $("section").innerHTML = html;
+        window.scrollTo(0, 0);
         notice("");
       },
       notice = (t) => ($(".warn").textContent = t),
@@ -468,8 +605,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       historyBag = new Map();
     function landing() {
       local = false;
+      const arrow = `<svg aria-hidden=true viewBox="0 0 30 30" fill=none stroke=currentColor stroke-width=2><path d="M2 15h24M16 5l10 10-10 10"/></svg>`;
       show(
-        `<h1><span>Tilt &amp;</span><br><em>Tell</em></h1><p class=intro>Phone on your forehead. Your friends give clues. How many names can you get in a minute?</p><button class=choice onclick="solo(4)"><small>Bollywood, cricket & more</small>Indian celebrities</button><button class=choice onclick="solo(5)"><small>Film, music & sport</small>Classic celebrities</button><button class=go onclick="home()">Play on separate phones</button><center><button class=link onclick="home(true)">Join with a code</button></center>`,
+        `<div class=front><h1>Tilt <em>&amp;</em> Tell</h1><p>Hold the phone to your forehead. Your friends give clues. You’ve got 60 seconds.</p></div><div><button class=choice onclick="solo(4)">Indian celebrities<small>Bollywood, cricket and music</small>${arrow}</button><button class=choice onclick="solo(5)">Classic celebrities<small>Film, music and sport worldwide</small>${arrow}</button><div class=rooms><small>Playing on separate phones?</small><div class=pair><button class=go onclick="home()">Host a room</button><button onclick="home(true)">Join with a code</button></div></div></div>`,
       );
     }
     function solo(k) {
@@ -478,10 +616,22 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       view = null;
       ready(k);
     }
+    const wide = () =>
+      innerWidth > innerHeight &&
+      matchMedia("(orientation: landscape)").matches;
     function ready(k) {
       show(
-        `<small>${modes[k]} · 60 seconds</small><h2>Get ready</h2><p>Hold the phone sideways on your forehead, facing out. Your friends describe the name without saying it.</p><div class=row>Screen towards the floor <b>Correct ↓</b></div><div class=row>Screen towards the ceiling <b>Skip ↑</b></div><p>Return to upright after each tilt.</p><button class=go onclick="begin(true)">Start with tilt</button><button onclick="begin(false)">Use tap controls</button><button class=link onclick="${local ? "landing()" : "finishEmpty()"}">${local ? "Change deck" : "Sit out this turn"}</button>`,
+        `<div class=prep><div class=rotate><svg viewBox="0 0 110 90" fill=none stroke=currentColor stroke-width=4 aria-hidden=true><rect x=9 y=6 width=39 height=74 rx=7 opacity=.25/><rect x=24 y=40 width=78 height=43 rx=7 fill=white/><path d="M60 8q24 0 26 22m-10-9 10 10 9-11M33 57v9"/></svg><h2>Turn your phone sideways</h2><p>Keep it in landscape to start. If the screen doesn’t turn, switch off rotation lock.</p><small>${modes[k]}</small></div><div class=controls><div><small>60 seconds</small><h2>${modes[k]}</h2><p>Screen facing your friends. Bring it back to level after each tilt.</p><div class=row>Tilt down <b>Correct ↓</b></div><div class=row>Tilt up <b>Skip ↑</b></div></div><div><button class=go onclick="begin(true)">Start with tilt</button><button onclick="begin(false)">Use tap controls</button></div></div><button class=link onclick="${local ? "landing()" : "finishEmpty()"}">${local ? "Change deck" : "Sit out this turn"}</button></div>`,
       );
+    }
+    function cancelPortrait() {
+      if (run && !run.end && !wide()) {
+        const k = run.k;
+        clearRun();
+        ready(k);
+        return true;
+      }
+      return false;
     }
     const modes = Object.keys(decks),
       alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
@@ -895,18 +1045,28 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       let size = parseFloat(getComputedStyle(el).fontSize);
       while (
         size > 20 &&
-        (el.scrollHeight > innerHeight - 160 || el.scrollWidth > el.clientWidth)
+        (el.scrollHeight >
+          $(".stage").clientHeight -
+            [...document.querySelectorAll(".bar")].reduce(
+              (h, b) => h + b.offsetHeight,
+              0,
+            ) -
+            parseFloat(getComputedStyle($(".stage")).paddingBottom) -
+            parseFloat(getComputedStyle($(".stage")).paddingTop) -
+            6 ||
+          el.scrollWidth > el.clientWidth)
       ) {
         size -= 3;
         el.style.fontSize = size + "px";
       }
     }
     addEventListener("resize", () => {
+      if (cancelPortrait()) return;
       if ($("#prompt"))
         card($("#prompt").textContent, $(".stage").dataset.note);
     });
     async function begin(motion) {
-      if (run) return;
+      if (run || !wide() || !$(".prep")) return;
       const k = local ? mode : view.mode;
       const r = (run = { motion, k, log: [], score: 0, armed: false, seen: 0 });
       try {
@@ -930,7 +1090,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           );
           return;
         }
-        if (run !== r) return;
+        if (run !== r || cancelPortrait()) return;
         addEventListener("deviceorientation", sense);
       }
       if (!local) r.stack = [...view.stack];
@@ -958,9 +1118,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       if (!r) return;
       const now = performance.now();
       if (!r.end) {
+        if (cancelPortrait()) return;
         if (now - r.start < 1000) return;
         if (r.motion && (!r.armed || !r.neutral)) {
-          card("Hold upright", "wait");
+          card("Face your friends", "wait");
           r.count = null;
           if (now - r.start > 5500 && now - r.seen > 1800) {
             clearRun();
@@ -994,8 +1155,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       }
       if (r.wait && now > r.wait) {
         if (!r.motion || r.armed || now - r.wait > 2200) nextName();
-        else if ($("#prompt").textContent !== "Back upright")
-          card("Back upright", "wait");
+        else if ($("#prompt").textContent !== "Back to level")
+          card("Back to level", "wait");
       }
     }
     function nextName() {
