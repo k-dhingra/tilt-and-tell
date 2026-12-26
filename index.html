@@ -5,7 +5,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1,viewport-fit=cover"
   />
-  <title>Tilt &amp; Tell · Celebrity guessing game</title>
+  <title>Tilt &amp; Tell · Party guessing game</title>
   <style>
     @media (orientation: landscape) and (max-height: 300px) {
       body main:has(.prep) {
@@ -427,6 +427,75 @@
     .bar button:active {
       opacity: 0.6;
     }
+    .rooms {
+      padding: 0 0 16px;
+      border: 0;
+    }
+    .rooms .pair {
+      margin: 0;
+    }
+    .rooms .pair button {
+      font-size: 15px;
+      padding: 12px 4px;
+    }
+    .front {
+      padding: 0;
+    }
+    .front p {
+      margin-bottom: 18px;
+    }
+    .choice {
+      font-size: 21px;
+      min-height: 56px;
+      padding: 14px 0;
+      gap: 0;
+    }
+    .choice svg {
+      width: 21px;
+    }
+    .choice small {
+      display: block;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .choice:first-child {
+      color: var(--deep);
+    }
+    .front h1 {
+      margin-bottom: 12px;
+    }
+    header {
+      margin-bottom: 12px;
+    }
+    .catalog {
+      min-width: 0;
+    }
+    .catalog .choice:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    @media (orientation: landscape) {
+      .front {
+        position: sticky;
+        top: 14px;
+        align-self: start;
+      }
+      .rooms .pair {
+        flex-wrap: wrap;
+      }
+      .rooms .pair button {
+        flex: 1;
+        min-width: 104px;
+      }
+      .choice {
+        font-size: 19px;
+        padding: 10px 0;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 320px) {
+      .front {
+        position: static;
+      }
+    }
   </style>
   <main>
     <header>
@@ -456,7 +525,8 @@
     <h2>How to play</h2>
     <p>
       Hold your phone sideways against your forehead, screen facing your
-      friends. They describe the celebrity without saying the name.
+      friends. They describe what’s on screen without saying the answer. For Act
+      it out, use gestures only.
     </p>
     <p>
       Tilt the screen towards the floor for a correct guess or towards the
@@ -607,7 +677,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       local = false;
       const arrow = `<svg aria-hidden=true viewBox="0 0 30 30" fill=none stroke=currentColor stroke-width=2><path d="M2 15h24M16 5l10 10-10 10"/></svg>`;
       show(
-        `<div class=front><h1>Tilt <em>&amp;</em> Tell</h1><p>Hold the phone to your forehead. Your friends give clues. You’ve got 60 seconds.</p></div><div><button class=choice onclick="solo(4)">Indian celebrities<small>Bollywood, cricket and music</small>${arrow}</button><button class=choice onclick="solo(5)">Classic celebrities<small>Film, music and sport worldwide</small>${arrow}</button><div class=rooms><small>Playing on separate phones?</small><div class=pair><button class=go onclick="home()">Host a room</button><button onclick="home(true)">Join with a code</button></div></div></div>`,
+        `<div class=front><h1>Tilt <em>&amp;</em> Tell</h1><p>Pick a deck and hold the phone to your forehead. You’ve got 60 seconds.</p><div class=rooms><div class=pair><button class=go onclick="home()">Host a room</button><button onclick="home(true)">Join with a code</button></div></div></div><div class=catalog>${menu.map((i) => `<button class=choice onclick="solo(${i})">${esc(modes[i])}${hints[modes[i]] ? `<small>${hints[modes[i]]}</small>` : ""}${arrow}</button>`).join("")}</div>`,
       );
     }
     function solo(k) {
@@ -621,7 +691,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       matchMedia("(orientation: landscape)").matches;
     function ready(k) {
       show(
-        `<div class=prep><div class=rotate><svg viewBox="0 0 110 90" fill=none stroke=currentColor stroke-width=4 aria-hidden=true><rect x=9 y=6 width=39 height=74 rx=7 opacity=.25/><rect x=24 y=40 width=78 height=43 rx=7 fill=white/><path d="M60 8q24 0 26 22m-10-9 10 10 9-11M33 57v9"/></svg><h2>Turn your phone sideways</h2><p>Keep it in landscape to start. If the screen doesn’t turn, switch off rotation lock.</p><small>${modes[k]}</small></div><div class=controls><div><small>60 seconds</small><h2>${modes[k]}</h2><p>Screen facing your friends. Bring it back to level after each tilt.</p><div class=row>Tilt down <b>Correct ↓</b></div><div class=row>Tilt up <b>Skip ↑</b></div></div><div><button class=go onclick="begin(true)">Start with tilt</button><button onclick="begin(false)">Use tap controls</button></div></div><button class=link onclick="${local ? "landing()" : "finishEmpty()"}">${local ? "Change deck" : "Sit out this turn"}</button></div>`,
+        `<div class=prep><div class=rotate><svg viewBox="0 0 110 90" fill=none stroke=currentColor stroke-width=4 aria-hidden=true><rect x=9 y=6 width=39 height=74 rx=7 opacity=.25/><rect x=24 y=40 width=78 height=43 rx=7 fill=white/><path d="M60 8q24 0 26 22m-10-9 10 10 9-11M33 57v9"/></svg><h2>Turn your phone sideways</h2><p>Keep it in landscape to start. If the screen doesn’t turn, switch off rotation lock.</p><small>${modes[k]}</small></div><div class=controls><div><small>60 seconds</small><h2>${modes[k]}</h2><p>${modes[k] === "Act it out" ? "Friends act silently. No words or sounds." : "Face the screen towards your friends. Give clues without saying the answer."}</p><div class=row>Tilt down <b>Correct ↓</b></div><div class=row>Tilt up <b>Skip ↑</b></div></div><div><button class=go onclick="begin(true)">Start with tilt</button><button onclick="begin(false)">Use tap controls</button></div></div><button class=link onclick="${local ? "landing()" : "finishEmpty()"}">${local ? "Change deck" : "Sit out this turn"}</button></div>`,
       );
     }
     function cancelPortrait() {
@@ -633,6 +703,516 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       }
       return false;
     }
+    Object.assign(decks, {
+      "Act it out": [
+        "Walking a dog",
+        "Missing a train",
+        "Changing a tyre",
+        "Flying a kite",
+        "Baking a cake",
+        "Playing the drums",
+        "Brushing your teeth",
+        "Walking on hot sand",
+        "Taking a selfie",
+        "Getting a haircut",
+        "Catching a fish",
+        "Parallel parking",
+        "Losing your keys",
+        "Swatting a mosquito",
+        "Riding a horse",
+        "Opening a stuck jar",
+        "Walking a tightrope",
+        "Putting up a tent",
+        "Changing a nappy",
+        "Trying on jeans",
+        "Blowing up a balloon",
+        "Chopping onions",
+        "Taking a penalty kick",
+        "Lifting weights",
+        "Hailing a taxi",
+        "Falling asleep in class",
+        "Wrapping a present",
+        "Sneaking out",
+        "Hitting a six",
+        "Slipping on ice",
+        "Walking into a cobweb",
+        "Rowing a boat",
+        "Doing the dishes",
+        "Eating spicy food",
+        "Shaving your face",
+        "Rock climbing",
+        "Playing tennis",
+        "Stepping on a toy",
+        "Running late",
+        "Landing a plane",
+        "Putting in contact lenses",
+        "Folding a fitted sheet",
+        "Hiding a sneeze",
+        "Getting a tattoo",
+        "Conducting an orchestra",
+        "Watering plants",
+        "Washing a car",
+        "Milking a cow",
+        "Opening an umbrella",
+        "Making a pizza",
+        "Walking in high heels",
+        "Doing a cartwheel",
+        "Changing a light bulb",
+        "Pulling a suitcase",
+        "Trying to stay awake",
+        "Taking a cold shower",
+        "Rolling out dough",
+        "Eating noodles",
+        "Riding a roller coaster",
+        "Finding a spider",
+      ],
+      "Bollywood films": [
+        "Sholay",
+        "Lagaan",
+        "3 Idiots",
+        "Dil Chahta Hai",
+        "Dilwale Dulhania Le Jayenge",
+        "Dangal",
+        "Kuch Kuch Hota Hai",
+        "Kabhi Khushi Kabhie Gham",
+        "Zindagi Na Milegi Dobara",
+        "Queen",
+        "Jab We Met",
+        "Taare Zameen Par",
+        "Chak De! India",
+        "Kal Ho Naa Ho",
+        "Om Shanti Om",
+        "Devdas",
+        "Swades",
+        "Rang De Basanti",
+        "Hera Pheri",
+        "Andaz Apna Apna",
+        "Barfi!",
+        "PK",
+        "Chennai Express",
+        "Gully Boy",
+        "Yeh Jawaani Hai Deewani",
+        "Kaho Naa Pyaar Hai",
+        "Koi Mil Gaya",
+        "Dhoom",
+        "Bajrangi Bhaijaan",
+        "Pathaan",
+        "Jawan",
+        "Animal",
+        "Stree",
+        "Bhool Bhulaiyaa",
+        "Welcome",
+        "Dil To Pagal Hai",
+        "Main Hoon Na",
+        "Veer-Zaara",
+        "Rockstar",
+        "Brahmastra",
+        "Piku",
+        "English Vinglish",
+        "Badhai Ho",
+        "Mughal-e-Azam",
+        "Mother India",
+        "Deewaar",
+        "Hum Aapke Hain Koun",
+        "Mohabbatein",
+        "Chup Chup Ke",
+        "Golmaal",
+        "Kabir Singh",
+        "The Lunchbox",
+        "Drishyam",
+        "Bhaag Milkha Bhaag",
+        "Kahaani",
+        "Dil Dhadakne Do",
+        "Raazi",
+        "Don",
+        "Munna Bhai M.B.B.S.",
+        "Khichdi: The Movie",
+      ],
+      "Indian food": [
+        "Pani puri",
+        "Masala dosa",
+        "Butter chicken",
+        "Aloo paratha",
+        "Gulab jamun",
+        "Samosa",
+        "Chicken biryani",
+        "Pav bhaji",
+        "Vada pav",
+        "Chole bhature",
+        "Idli",
+        "Jalebi",
+        "Rasgulla",
+        "Lassi",
+        "Raita",
+        "Papad",
+        "Kheer",
+        "Ras malai",
+        "Tandoori chicken",
+        "Dal makhani",
+        "Garlic naan",
+        "Palak paneer",
+        "Pav",
+        "Dhokla",
+        "Kaju katli",
+        "Mysore pak",
+        "Rajma chawal",
+        "Uttapam",
+        "Bhel puri",
+        "Sev puri",
+        "Aloo tikki",
+        "Dahi puri",
+        "Masala chai",
+        "Malai kofta",
+        "Poha",
+        "Upma",
+        "Puran poli",
+        "Kulfi",
+        "Ladoo",
+        "Chicken tikka",
+        "Medu vada",
+        "Kachori",
+        "Keema pav",
+        "Rogan josh",
+        "Gajar ka halwa",
+        "Dahi bhalla",
+        "Mango pickle",
+        "Modak",
+        "Fish curry",
+        "Sambar",
+        "Pongal",
+        "Appam",
+        "Rasam",
+        "Kathi roll",
+        "Khichdi",
+        "Bhindi masala",
+        "Onion pakora",
+        "Paniyaram",
+        "Aloo gobi",
+        "Falooda",
+      ],
+      Animals: [
+        "Kangaroo",
+        "Platypus",
+        "Koala",
+        "Giraffe",
+        "Lion",
+        "Panda",
+        "Peacock",
+        "Penguin",
+        "Elephant",
+        "Tiger",
+        "Snake",
+        "Crocodile",
+        "Dolphin",
+        "Shark",
+        "Blue whale",
+        "Octopus",
+        "Chameleon",
+        "Rhino",
+        "Hippo",
+        "Gorilla",
+        "Monkey",
+        "Sloth",
+        "Otter",
+        "Seal",
+        "Walrus",
+        "Jellyfish",
+        "Starfish",
+        "Seahorse",
+        "Lobster",
+        "Crab",
+        "Flamingo",
+        "Emu",
+        "Ostrich",
+        "Cockatoo",
+        "Owl",
+        "Eagle",
+        "Bat",
+        "Polar bear",
+        "Wolf",
+        "Camel",
+        "Donkey",
+        "Hedgehog",
+        "Porcupine",
+        "Skunk",
+        "Rabbit",
+        "Frog",
+        "Butterfly",
+        "Mosquito",
+        "Honeybee",
+        "Spider",
+        "Scorpion",
+        "Pufferfish",
+        "Wombat",
+        "Cheetah",
+        "Meerkat",
+        "Zebra",
+        "Squirrel",
+        "Snail",
+        "Goat",
+        "Tortoise",
+      ],
+      "World movies": [
+        "Titanic",
+        "Jaws",
+        "Inception",
+        "The Matrix",
+        "The Lion King",
+        "Finding Nemo",
+        "Jurassic Park",
+        "Home Alone",
+        "The Sound of Music",
+        "Toy Story",
+        "Shrek",
+        "The Godfather",
+        "Gladiator",
+        "Avatar",
+        "The Dark Knight",
+        "The Hunger Games",
+        "The Devil Wears Prada",
+        "The Notebook",
+        "Back to the Future",
+        "Interstellar",
+        "The Hangover",
+        "Frozen",
+        "The Shawshank Redemption",
+        "Forrest Gump",
+        "Top Gun",
+        "The Sixth Sense",
+        "Mean Girls",
+        "The Truman Show",
+        "La La Land",
+        "The Princess Diaries",
+        "Mamma Mia!",
+        "The Greatest Showman",
+        "Cast Away",
+        "The Proposal",
+        "Parasite",
+        "Spirited Away",
+        "Life of Pi",
+        "The Terminator",
+        "Die Hard",
+        "Rocky",
+        "Dirty Dancing",
+        "Grease",
+        "The Wizard of Oz",
+        "Speed",
+        "The Mask",
+        "The Exorcist",
+        "The Martian",
+        "A Quiet Place",
+        "Up",
+        "Inside Out",
+        "The Incredibles",
+        "The Jungle Book",
+        "The Lego Movie",
+        "Oppenheimer",
+        "Everything Everywhere All at Once",
+        "The Social Network",
+        "The Parent Trap",
+        "The Holiday",
+        "School of Rock",
+        "The Blind Side",
+      ],
+      "Around the world": [
+        "Taj Mahal",
+        "Eiffel Tower",
+        "Sydney Opera House",
+        "Great Wall of China",
+        "Statue of Liberty",
+        "Mount Everest",
+        "Great Barrier Reef",
+        "Colosseum",
+        "Leaning Tower of Pisa",
+        "Golden Gate Bridge",
+        "Burj Khalifa",
+        "Stonehenge",
+        "Machu Picchu",
+        "Grand Canyon",
+        "Niagara Falls",
+        "Pyramids of Giza",
+        "Uluru",
+        "Buckingham Palace",
+        "Golden Temple",
+        "Gateway of India",
+        "Kerala",
+        "Goa",
+        "Mumbai",
+        "Delhi",
+        "Jaipur",
+        "Kolkata",
+        "Varanasi",
+        "Bengaluru",
+        "Melbourne",
+        "Bondi Beach",
+        "New York",
+        "London",
+        "Tokyo",
+        "Bali",
+        "Singapore",
+        "Bangkok",
+        "Venice",
+        "Rio de Janeiro",
+        "Las Vegas",
+        "Maldives",
+        "Antarctica",
+        "Amazon rainforest",
+        "Sahara Desert",
+        "River Nile",
+        "Mount Fuji",
+        "Great Ocean Road",
+        "Bali Sea",
+        "Hawaii",
+        "Los Angeles",
+        "New Zealand",
+        "South Africa",
+        "Canada",
+        "Switzerland",
+        "Barcelona",
+        "Istanbul",
+        "Hong Kong",
+        "Seoul",
+        "Egypt",
+        "Iceland",
+        "Kathmandu",
+      ],
+      "Sports & games": [
+        "Cricket",
+        "Football",
+        "Basketball",
+        "Tennis",
+        "Rugby",
+        "Hockey",
+        "Badminton",
+        "Squash",
+        "Table tennis",
+        "Volleyball",
+        "Golf",
+        "Boxing",
+        "Swimming",
+        "Diving",
+        "Archery",
+        "Marathon",
+        "High jump",
+        "Long jump",
+        "Javelin",
+        "Pole vault",
+        "Discus",
+        "Gymnastics",
+        "Fencing",
+        "Karate",
+        "Wrestling",
+        "Surfing",
+        "Skateboarding",
+        "Snowboarding",
+        "Ice hockey",
+        "Skiing",
+        "Figure skating",
+        "Rowing",
+        "Sailing",
+        "Cycling",
+        "Weightlifting",
+        "Water polo",
+        "Kabaddi",
+        "Kho kho",
+        "Chess",
+        "Carrom",
+        "Snakes and ladders",
+        "Hide and seek",
+        "Tug of war",
+        "Darts",
+        "Bowling",
+        "Snooker",
+        "Polo",
+        "Horse racing",
+        "Formula One",
+        "Netball",
+        "Baseball",
+        "Softball",
+        "Handball",
+        "Triathlon",
+        "Table football",
+        "Musical chairs",
+        "Hopscotch",
+        "Relay race",
+        "Sumo wrestling",
+        "Billiards",
+      ],
+      "Everyday things": [
+        "Toothbrush",
+        "Umbrella",
+        "Phone charger",
+        "Remote control",
+        "Sunglasses",
+        "Suitcase",
+        "Hair dryer",
+        "Washing machine",
+        "Vacuum cleaner",
+        "Microwave",
+        "Air fryer",
+        "Toaster",
+        "Fridge",
+        "Pressure cooker",
+        "Rolling pin",
+        "Chopping board",
+        "Kettle",
+        "Bottle opener",
+        "Chopsticks",
+        "Thermos",
+        "Dishwasher",
+        "Alarm clock",
+        "Pillow",
+        "Blanket",
+        "Mattress",
+        "Slippers",
+        "Shampoo",
+        "Dental floss",
+        "Towel",
+        "Mirror",
+        "Comb",
+        "Sunscreen",
+        "Shoelace",
+        "Belt",
+        "Wallet",
+        "Backpack",
+        "Headphones",
+        "Keyboard",
+        "Mouse",
+        "Printer",
+        "Stapler",
+        "Paper clip",
+        "Scissors",
+        "Sticky tape",
+        "Calculator",
+        "Light bulb",
+        "Ceiling fan",
+        "Doorbell",
+        "Padlock",
+        "Hammer",
+        "Screwdriver",
+        "Ladder",
+        "Garden hose",
+        "Wheelbarrow",
+        "Broom",
+        "Dustpan",
+        "Clothes peg",
+        "Ironing board",
+        "Fire extinguisher",
+        "Shopping trolley",
+      ],
+    });
+    const hints = {
+      "Mix it up": "A shuffle of all the spoken decks",
+      "Act it out": "Silent charades",
+    };
+    decks["Mix it up"] = [
+      ...new Set(
+        Object.keys(decks)
+          .slice(4)
+          .filter((k) => k !== "Act it out")
+          .flatMap((k) => decks[k]),
+      ),
+    ];
     const modes = Object.keys(decks),
       alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
       random = (n) =>
@@ -640,6 +1220,13 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           crypto.getRandomValues(new Uint8Array(n)),
           (x) => alphabet[x % 32],
         ).join("");
+    const menu = [
+      modes.length - 1,
+      ...modes
+        .slice(4, -1)
+        .map((_, i) => i + 4)
+        .sort((a, b) => Number(a < 6) - Number(b < 6)),
+    ];
     let peer,
       wire,
       host,
@@ -663,7 +1250,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       local = false;
       joining = join;
       show(
-        `${join ? '<button class=link onclick="home()">← Back</button><h2>Join a room</h2>' : '<button class=link onclick="landing()">← Back</button><h2>Play together</h2><p>Host a room, then choose a celebrity deck or the original yes/no game.</p>'}<form id=login><label for=nick>Your name</label><input id=nick required maxlength=24 autocomplete=off value="${esc(nick)}" placeholder="First name or nickname">${join ? `<label for=pin>Room code</label><input id=pin required maxlength=5 minlength=5 autocomplete=off value="${esc(code)}">` : ""}<button class=go>${join ? "Join room" : "Host a game"}</button></form>${join ? "" : "<button id=join>Join with a code</button>"}`,
+        `${join ? '<button class=link onclick="home()">← Back</button><h2>Join a room</h2>' : '<button class=link onclick="landing()">← Back</button><h2>Play together</h2><p>Host a room, then choose a deck or the original yes/no game.</p>'}<form id=login><label for=nick>Your name</label><input id=nick required maxlength=24 autocomplete=off value="${esc(nick)}" placeholder="First name or nickname">${join ? `<label for=pin>Room code</label><input id=pin required maxlength=5 minlength=5 autocomplete=off value="${esc(code)}">` : ""}<button class=go>${join ? "Join room" : "Host a game"}</button></form>${join ? "" : "<button id=join>Join with a code</button>"}`,
       );
       if (!join)
         $("#join").onclick = () => {
@@ -703,7 +1290,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         () => stop("Couldn’t connect. Check the code and try the same Wi-Fi."),
         20000,
       );
-      let id = "tilttell-v2-" + code;
+      let id = "tilttell-v3-" + code;
       const p = (peer = new Peer(host ? id : undefined, { secure: true }));
       p.on("error", (err) => {
         if (peer !== p) return;
@@ -947,10 +1534,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           )
           .join("");
       if (s === "lobby") {
-        html = `<small>Room code</small><div class=row><strong id=code>${code}</strong><button class=link id=copy>Copy</button></div><p>${esc(v.last) || (host ? "Share this code and keep this tab open." : "Waiting for the host to start.")}</p><small>Players · ${n}</small>${rows()}<label for=deck>Game</label>${host ? `<select id=deck onchange="send('mode',{value:Number(this.value)})"><optgroup label="Tilt · 60 seconds">${[4, 5].map((i) => `<option value=${i} ${k === i ? "selected" : ""}>${modes[i]}</option>`).join("")}</optgroup><optgroup label="Yes/no game">${[0, 1, 2, 3].map((i) => `<option value=${i} ${k === i ? "selected" : ""}>${modes[i]}</option>`).join("")}</optgroup></select>` : modes[k]}${k >= 4 ? `<p>Each player gets a minute to guess. Everyone else gives clues.</p>` : k === 3 ? (host ? `<label for=custom>One character per line, optionally followed by | Film</label><textarea id=custom rows=6 style="width:100%;font:inherit" oninput="raw=this.value">${esc(raw)}</textarea>` : `<p>The host supplies the characters.</p>`) : `<p>${k ? `${cap} cards. Everyone gets a different one.` : "Each player secretly chooses a film character for someone else."}</p>`}${host ? `<button class=go ${n < 2 || (k && k < 3 && n > cap) ? "disabled" : ""} onclick="send('start')">${n < 2 ? "Waiting for another player" : k && k < 3 && n > cap ? "Choose a larger deck" : "Start round"}</button>` : ""}`;
+        html = `<small>Room code</small><div class=row><strong id=code>${code}</strong><button class=link id=copy>Copy</button></div><p>${esc(v.last) || (host ? "Share this code and keep this tab open." : "Waiting for the host to start.")}</p><small>Players · ${n}</small>${rows()}<label for=deck>Game</label>${host ? `<select id=deck onchange="send('mode',{value:Number(this.value)})"><optgroup label="Tilt · 60 seconds">${menu.map((i) => `<option value=${i} ${k === i ? "selected" : ""}>${modes[i]}</option>`).join("")}</optgroup><optgroup label="Yes/no game">${[0, 1, 2, 3].map((i) => `<option value=${i} ${k === i ? "selected" : ""}>${modes[i]}</option>`).join("")}</optgroup></select>` : modes[k]}${k >= 4 ? `<p>${modes[k] === "Act it out" ? "Act silently while each player guesses for a minute." : "Each player gets a minute to guess. Everyone else gives clues."}</p>` : k === 3 ? (host ? `<label for=custom>One character per line, optionally followed by | Film</label><textarea id=custom rows=6 style="width:100%;font:inherit" oninput="raw=this.value">${esc(raw)}</textarea>` : `<p>The host supplies the characters.</p>`) : `<p>${k ? `${cap} cards. Everyone gets a different one.` : "Each player secretly chooses a film character for someone else."}</p>`}${host ? `<button class=go ${n < 2 || (k && k < 3 && n > cap) ? "disabled" : ""} onclick="send('start')">${n < 2 ? "Waiting for another player" : k && k < 3 && n > cap ? "Choose a larger deck" : "Start round"}</button>` : ""}`;
       }
       if (s === "tilt")
-        html += `<h2>${who(t)} is guessing</h2>${v.clue ? `<div class=ticket><small>Describe this person</small><strong>${esc(v.clue)}</strong></div><p>${v.points} correct · Don’t say the name.</p>` : "<p>Waiting for them to start.</p>"}${scoreboard(v)}`;
+        html += `<h2>${who(t)} is guessing</h2>${v.clue ? `<div class=ticket><small>${modes[k] === "Act it out" ? "Act this out" : "Give clues"}</small><strong>${esc(v.clue)}</strong></div><p>${v.points} correct · ${modes[k] === "Act it out" ? "No talking or sounds." : "Don’t say the answer."}</p>` : "<p>Waiting for them to start.</p>"}${scoreboard(v)}`;
       if (s === "scores")
         html += `<h2>Final scores</h2>${scoreboard(v)}${host ? `<button class=go onclick="send('reset')">Back to room</button>` : "<p>Waiting for the host.</p>"}`;
       if (s === "write") {
